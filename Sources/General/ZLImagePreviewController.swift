@@ -211,7 +211,7 @@ public class ZLImagePreviewController: UIViewController {
         let filterDatas = datas.filter { $0 is PHAsset || $0 is UIImage || $0 is URL }
         self.datas = filterDatas
         selectStatus = Array(repeating: true, count: filterDatas.count)
-        currentIndex = min(index, filterDatas.count - 1)
+        currentIndex = max(0, min(index, filterDatas.count - 1))
         indexBeforOrientationChanged = currentIndex
         self.showSelectBtn = showSelectBtn
         self.showBottomView = showSelectBtn ? true : showBottomView
@@ -428,9 +428,9 @@ public class ZLImagePreviewController: UIViewController {
     }
     
     private func resetSubViewStatus() {
-        indexLabel.text = String(currentIndex + 1) + " / " + String(datas.count)
+        indexLabel.text = datas.isEmpty ? nil : String(currentIndex + 1) + " / " + String(datas.count)
         
-        if showSelectBtn {
+        if showSelectBtn, !datas.isEmpty {
             selectBtn.isSelected = selectStatus[currentIndex]
         } else {
             selectBtn.isHidden = true
@@ -478,6 +478,7 @@ public class ZLImagePreviewController: UIViewController {
     }
     
     @objc private func selectBtnClick() {
+        guard selectStatus.indices.contains(currentIndex) else { return }
         var isSelected = selectStatus[currentIndex]
         selectBtn.layer.removeAllAnimations()
         if isSelected {
