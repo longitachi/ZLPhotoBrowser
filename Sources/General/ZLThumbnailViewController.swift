@@ -231,6 +231,8 @@ class ZLThumbnailViewController: UIViewController {
     
     private var canPreload = false
     
+    private var isPreloadingPhotos = false
+    
     private var dismissInteractiveTransition: ZLThumbnailDismissInteractiveTransition?
     
     override var prefersStatusBarHidden: Bool { hiddenStatusBar }
@@ -1627,10 +1629,14 @@ extension ZLThumbnailViewController: UIScrollViewDelegate {
         
         guard uiConfig.allowPageLoading,
               canPreload,
+              !isPreloadingPhotos,
               let nav = navigationController as? ZLImageNavController,
               let albumList else {
             return []
         }
+        
+        isPreloadingPhotos = true
+        defer { isPreloadingPhotos = false }
         
         let offset = collectionView.contentOffset
         if uiConfig.sortAscending {
