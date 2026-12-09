@@ -233,6 +233,9 @@ class ZLThumbnailViewController: UIViewController {
     
     private var isPreloadingPhotos = false
     
+    /// 每次调用 `loadPhotos` 递增，用于丢弃已被后续调用取代的结果
+    private var loadPhotosGeneration = 0
+    
     private var dismissInteractiveTransition: ZLThumbnailDismissInteractiveTransition?
     
     override var prefersStatusBarHidden: Bool { hiddenStatusBar }
@@ -363,8 +366,12 @@ class ZLThumbnailViewController: UIViewController {
         )
 
         collectionView.collectionViewLayout.invalidateLayout()
-        if let lastVisibleIndexPathBeforeRotation {
-            collectionView.scrollToItem(at: lastVisibleIndexPathBeforeRotation, at: .bottom, animated: false)
+        if let indexPath = lastVisibleIndexPathBeforeRotation {
+            lastVisibleIndexPathBeforeRotation = nil
+            if (0..<collectionView.numberOfSections).contains(indexPath.section),
+               (0..<collectionView.numberOfItems(inSection: indexPath.section)).contains(indexPath.item) {
+                collectionView.scrollToItem(at: indexPath, at: .bottom, animated: false)
+            }
         }
         
         guard showBottomToolBtns || showLimitAuthTipsView else { return }
@@ -604,23 +611,36 @@ class ZLThumbnailViewController: UIViewController {
         }
         
         let hud = ZLProgressHUD.show(in: view)
+        
+        canPreload = false
+        loadPhotosGeneration += 1
+        let generation = loadPhotosGeneration
+        
+        // 后台线程只负责读取相册数据，`albumList` 和 `nav.arrSelectedModels` 的读写都在主线程完成
+        let request = albumList.models.isEmpty
+            ? albumList.makePreloadRequest(loadAll: !ZLPhotoUIConfiguration.default().allowPageLoading)
+            : nil
+        
         DispatchQueue.global().async {
-            var datas: [ZLPhotoModel] = []
-            
-            self.canPreload = false
-            if albumList.models.isEmpty {
-                albumList.preloadPhotos(loadAll: !ZLPhotoUIConfiguration.default().allowPageLoading)
-                
-                datas.append(contentsOf: albumList.models)
-                markSelected(source: &datas, selected: &nav.arrSelectedModels)
-            } else {
-                datas.append(contentsOf: albumList.models)
-                markSelected(source: &datas, selected: &nav.arrSelectedModels)
-            }
+            let fetchedModels = request?.fetchModels() ?? []
             
             ZLMainAsync {
                 hud.hide()
                 
+                // 期间又发起了新的加载（如相册连续变化），以最新一次的结果为准
+                guard generation == self.loadPhotosGeneration else {
+                    return
+                }
+                
+                if let request {
+                    albumList.commitPreload(request, models: fetchedModels)
+                }
+                
+                var datas = albumList.models
+                markSelected(source: &datas, selected: &nav.arrSelectedModels)
+                
+                // 旋转时记录的位置属于旧数据，新数据由 scrollToTopOrBottom() 定位。
+                self.lastVisibleIndexPathBeforeRotation = nil
                 self.arrDataSources.removeAll()
                 self.arrDataSources.append(contentsOf: datas)
                 self.collectionView.reloadData()

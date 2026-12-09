@@ -57,7 +57,7 @@ If you only want to use the image edit feature, please move to [ZLImageEditor](h
 ### Requirements
 |version|iOS|Xcode|
 |---|---|---|
-|>=6.0.0|15.0|27|
+|>=6.0.0|15.0|27.2|
 |<6.0.0|10.0|26|
  
 ### Usage
