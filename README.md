@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/github/v/tag/longitachi/ZLPhotoBrowser.svg?color=blue&include_prereleases=&sort=semver)](https://cocoapods.org/pods/ZLPhotoBrowser)
+[![Version](https://img.shields.io/github/v/tag/longitachi/ZLPhotoBrowser.svg?color=blue&include_prereleases=&sort=semver)](https://github.com/longitachi/ZLPhotoBrowser/releases)
 [![Carthage compatible](https://img.shields.io/badge/Carthage-compatible-brightgreen.svg?style=flat)](https://github.com/Carthage/Carthage)
 [![SPM supported](https://img.shields.io/badge/SwiftPM-supported-E57141.svg)](https://swift.org/package-manager/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-black)](https://raw.githubusercontent.com/longitachi/ZLPhotoBrowser/master/LICENSE)
@@ -96,6 +96,12 @@ If you only want to use the image edit feature, please move to [ZLImageEditor](h
 ### Change Log
 > [More logs](https://github.com/longitachi/ZLPhotoBrowser/blob/master/CHANGELOG.md)
 ```
+● 6.0.1
+  Fix:
+    Fixed a preview crash when the list is empty or the initial index is out of bounds. #1069 @FeliksLv01
+    Fixed crashes or missing photos caused by re-entrant preloading in large albums. #1070 @FeliksLv01
+    Fixed a crash during album loading. #1064
+    Fixed a crash when switching to a smaller album after device rotation or folding. #1071
 ● 6.0.0
   Add:
     Adapted UI for iPhone Duo. Updated APIs to iOS 15.0.
@@ -135,13 +141,13 @@ To integrate ZLPhotoBrowser into your Xcode project using CocoaPods, specify it 
 
 ```
 source 'https://github.com/CocoaPods/Specs.git'
-platform :ios, '10.0'
+platform :ios, '15.0'
 use_frameworks!
 
 target 'MyApp' do
   # your other pod
   # ...
-  pod 'ZLPhotoBrowser'
+  pod 'ZLPhotoBrowser', :git => 'https://github.com/longitachi/ZLPhotoBrowser.git', :tag => '6.0.1'
 end
 ```
 
@@ -151,7 +157,7 @@ Then, run the following command:
 $ pod install
 ```
 
-> If you cannot find the latest version, you can execute `pod repo update` first
+> The public CocoaPods Trunk is read-only. New versions are available via Git tags as shown above or via Swift Package Manager. Existing published versions remain available from the public Specs repository.
 
 #### Carthage
 To integrate ZLPhotoBrowser into your Xcode project using Carthage, specify it in your Cartfile:
@@ -171,7 +177,7 @@ Rebuild with --use-xcframeworks to create an xcframework bundle instead.` [Click
 
 #### Swift Package Manager
 1. Select File > Add Packages. Enter https://github.com/longitachi/ZLPhotoBrowser.git in the "Choose Package Repository" dialog.
-2. In the next page, specify the version resolving rule as "Up to Next Major" with "6.0.0" as its earliest version.
+2. In the next page, specify the version resolving rule as "Up to Next Major" with "6.0.1" as its earliest version.
 3. After Xcode checking out the source and resolving the version, you can choose the "ZLPhotoBrowser" library and add it to your app target.
 
 ### Support

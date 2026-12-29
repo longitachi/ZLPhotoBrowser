@@ -2,6 +2,15 @@
 
 -----
 
+## [6.0.1](https://github.com/longitachi/ZLPhotoBrowser/releases/tag/6.0.1) (2026-12-29)
+### Fix
+* Fixed a preview crash when the list is empty or the initial index is out of bounds. [#1069](https://github.com/longitachi/ZLPhotoBrowser/pull/1069) @FeliksLv01
+* Fixed crashes or missing photos caused by re-entrant preloading in large albums. [#1070](https://github.com/longitachi/ZLPhotoBrowser/pull/1070) @FeliksLv01
+* Fixed a crash during album loading. [#1064](https://github.com/longitachi/ZLPhotoBrowser/issues/1064)
+* Fixed a crash when switching to a smaller album after device rotation or folding. [#1071](https://github.com/longitachi/ZLPhotoBrowser/issues/1071)
+
+---
+
 ## [6.0.0](https://github.com/longitachi/ZLPhotoBrowser/releases/tag/6.0.0) (2026-10-19)
 ### Add
 * Adapted UI for iPhone Duo. Updated APIs to iOS 15.0.

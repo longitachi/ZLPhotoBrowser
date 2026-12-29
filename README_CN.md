@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/github/v/tag/longitachi/ZLPhotoBrowser.svg?color=blue&include_prereleases=&sort=semver)](https://cocoapods.org/pods/ZLPhotoBrowser)
+[![Version](https://img.shields.io/github/v/tag/longitachi/ZLPhotoBrowser.svg?color=blue&include_prereleases=&sort=semver)](https://github.com/longitachi/ZLPhotoBrowser/releases)
 [![Carthage compatible](https://img.shields.io/badge/Carthage-compatible-brightgreen.svg?style=flat)](https://github.com/Carthage/Carthage)
 [![SPM supported](https://img.shields.io/badge/SwiftPM-supported-E57141.svg)](https://swift.org/package-manager/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-black)](https://raw.githubusercontent.com/longitachi/ZLPhotoBrowser/master/LICENSE)
@@ -108,6 +108,12 @@ ZLPhotoBrowser是一款微信样式的图片选择器，支持预览/相册内�
 ### 更新日志
 > [更多更新日志](https://github.com/longitachi/ZLPhotoBrowser/blob/master/CHANGELOG.md)
 ```
+● 6.0.1
+  Fix:
+    修复空列表或初始索引越界时可能发生的预览崩溃。 #1069 @FeliksLv01
+    修复大相册重复触发分页预加载导致的崩溃或部分照片不显示的问题。 #1070 @FeliksLv01
+    修复相册加载过程中可能发生的崩溃。 #1064
+    修复设备旋转或折叠后切换到较小相册时可能发生的崩溃。 #1071
 ● 6.0.0
   Add:
     适配iPhoneDuo，升级API至iOS 15.
@@ -140,9 +146,9 @@ ZLPhotoBrowser是一款微信样式的图片选择器，支持预览/相册内�
   * 1.直接把`Sources`文件夹拖入到你的工程中
   
 * Cocoapods
-  * 1.在Podfile 中添加 `pod 'ZLPhotoBrowser'`
+  * 1.在 Podfile 中添加 `pod 'ZLPhotoBrowser', :git => 'https://github.com/longitachi/ZLPhotoBrowser.git', :tag => '6.0.1'`
   * 2.执行 `pod install`
-  > 如找不到最新版本，可首先执行`pod repo update`
+  > CocoaPods 公共 Trunk 已切换为只读模式。新版本请通过上述 Git tag 或 Swift Package Manager 安装；此前发布的版本仍可通过公共 Specs 仓库安装。
   
 * Carthage
   * 1.在Cartfile 中添加 `github "longitachi/ZLPhotoBrowser"`
@@ -152,7 +158,7 @@ ZLPhotoBrowser是一款微信样式的图片选择器，支持预览/相册内�
   
 * Swift Package Manager
   * 1. 选择 File > Swift Packages > Add Package Dependency，输入 `https://github.com/longitachi/ZLPhotoBrowser.git`
-  * 2. 输入对应版本号（SPM 最低版本为 `6.0.0`）
+  * 2. 输入对应版本号（选择 `6.0.1` 或更高版本）
   * 3. 等Xcode下载完成后确定即可
 
 ### 支持
